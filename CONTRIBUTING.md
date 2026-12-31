@@ -1,0 +1,2 @@
+# Contributing
+Fork the repository, create a descriptive branch, install `requirements.txt` and pytest, run `python -m pytest -q`, and open a focused PR. Discuss new dataset adapters first and provide license, provenance, target definition, leakage audit and split protocol. Do not commit raw datasets, live suspicious URLs, secrets or model binaries. Keep claims tied to measured evidence. Reviewers may request changes.

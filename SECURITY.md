@@ -1,0 +1,2 @@
+# Security
+This is an educational benchmark project. Never visit suspicious URLs; the parser only operates locally. Load joblib artifacts only from a trusted source. Do not expose the development API publicly without authentication, rate limits, and deployment review. Report security problems privately through GitHub's private vulnerability reporting if enabled; otherwise request a private contact without disclosing exploit details publicly.
