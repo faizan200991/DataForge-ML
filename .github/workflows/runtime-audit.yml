@@ -1,0 +1,41 @@
+name: Linux runtime audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docker-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build actual Dockerfile
+        run: docker build -t dataforge-audit:${GITHUB_SHA} .
+      - name: Capture installed Python package inventory
+        run: |
+          mkdir -p runtime-audit
+          docker run --rm --entrypoint python dataforge-audit:${GITHUB_SHA} -m pip list --format=freeze > runtime-audit/packages.txt
+          docker run --rm --entrypoint python dataforge-audit:${GITHUB_SHA} -m pip check
+          if grep -Ei '^(pillow|matplotlib|seaborn|pytest)==' runtime-audit/packages.txt; then exit 1; fi
+      - name: Start local constrained container and run smoke checks
+        run: |
+          docker run -d --name dataforge-audit --memory=512m --cpus=1 -p 127.0.0.1:10000:10000 dataforge-audit:${GITHUB_SHA}
+          python scripts/check_runtime_http.py --base-url http://127.0.0.1:10000 --out runtime-audit/http.json
+      - name: Audit exact Linux inventory outside the image
+        if: ${{ always() }}
+        run: |
+          test -s runtime-audit/packages.txt
+          python -m venv "$RUNNER_TEMP/audit-venv"
+          "$RUNNER_TEMP/audit-venv/bin/python" -m pip install pip-audit
+          "$RUNNER_TEMP/audit-venv/bin/python" -m pip_audit --no-deps --disable-pip -r runtime-audit/packages.txt --format json --output runtime-audit/audit.json
+      - name: Capture local container logs and stop
+        if: ${{ always() }}
+        run: |
+          mkdir -p runtime-audit
+          docker logs dataforge-audit > runtime-audit/container.log 2>&1 || true
+          docker rm -f dataforge-audit || true
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: linux-runtime-audit-${{ github.sha }}
+          path: runtime-audit/
