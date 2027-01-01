@@ -1,0 +1,1 @@
+window.DATAFORGE_HOSTED_ORIGIN = "";

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — hosted inference preview
+
+- Add Docker packaging, verified release model installer and deployment guide.
+- Enable same-origin hosted prediction and configurable GitHub Pages link.
+- Bound POST body size and add model-file readiness endpoint.
+
 ## Unreleased — local inference
 
 - Add schema-driven local Prediction Lab and bounded batch endpoint.

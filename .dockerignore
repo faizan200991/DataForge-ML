@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+**/__pycache__
+*.zip
+*.pkl
+*.joblib
+workspace
+artifacts
+.ipynb_checkpoints
+.pytest_cache

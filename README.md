@@ -6,7 +6,7 @@ Reproducible tabular classification benchmarks, data validation, exploratory ana
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![Status](https://img.shields.io/badge/status-early%20development-orange)
 
-> Benchmark results are now available from the completed Colab run. The static Benchmark Studio is included; a local Prediction Lab is included. Model binaries are distributed separately; hosted inference and custom CSV training are not published.
+> Benchmark results are now available from the completed Colab run. The static Benchmark Studio is included; a local Prediction Lab is included. Model binaries are distributed separately; hosted inference deployment instructions are available; custom CSV training is not published.
 
 [Explore Benchmark Studio online](https://faizan200991.github.io/DataForge-ML/) · [Local Prediction Lab instructions](#local-api) · [Raw benchmark results](docs/benchmarks/) · [Dataset provenance](datasets/README.md)
 
@@ -78,7 +78,7 @@ Selection: three-fold training cross-validation by average precision (excluding 
 
 ### Limitations
 
-- Phishing: HTTPS dominates permutation importance. This may reflect source-specific collection patterns; independent temporal/external evaluation is required. A high score is not evidence that HTTPS guarantees safety.
+- Phishing: HTTPS dominates permutation importance. This may reflect source-specific collection patterns; independent temporal/external evaluation is required. A low score does not establish safety; a legitimate portfolio URL was flagged in a manual check.
 - Shoppers: test accuracy (68.87%) is below the always-negative baseline (84.35%), but average precision is 36.61% versus 15.65% no-skill baseline. Threshold tradeoffs matter.
 - Maintenance: synthetic dataset, only 68 positive held-out examples. Not validated for operational safety.
 - Credit: historical data; demographic fields excluded, but fairness has not been established. Not intended for lending decisions.
@@ -94,4 +94,8 @@ python -m uvicorn dataforge_ml.api:app --host 127.0.0.1 --port 8000
 Open `http://127.0.0.1:8000/studio/predict.html` for the local Prediction Lab, or `http://127.0.0.1:8000/docs` for interactive API documentation. Before serving, run `python scripts/smoke_inference.py` to check all four trusted pipelines. The pinned environment supports Python 3.13, matching the export; Python 3.14 is not supported by these pins. `GET /models`, `GET /models/{key}/schema`, `GET /models/{key}/metrics`, `POST /models/{key}/predict`, `POST /models/{key}/predict/batch` (up to 100 rows), and `POST /phishing/predict-url` are supported. Never load untrusted serialized models. API is local-only by default.
 
 ## Contribute
-See [CONTRIBUTING](CONTRIBUTING.md), [security](SECURITY.md) and the issue tracker. Available: static Benchmark Studio. Available locally: Prediction Lab and bounded batch inference. Planned: optional React migration, model cards, Docker, hosted inference and additional dataset adapters. The code is MIT; datasets have their own attribution requirements.
+See [CONTRIBUTING](CONTRIBUTING.md), [security](SECURITY.md) and the issue tracker. Available: static Benchmark Studio. Available locally: Prediction Lab and bounded batch inference. Docker deployment is available as a preview; see [deployment instructions](DEPLOYMENT.md). Planned: model cards, further validation, optional React migration and additional dataset adapters. The code is MIT; datasets have their own attribution requirements.
+
+## Public inference preview
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the Docker-based Render setup and verified release artifact installation. The static dashboard remains available separately.

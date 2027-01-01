@@ -13,6 +13,37 @@ from pydantic import BaseModel, Field, StrictFloat, StrictInt, StrictStr
 from .data import SPECS, url_features
 app=FastAPI(title='DataForge ML',version='0.2.0')
 ROOT=Path(os.environ.get('DATAFORGE_MODELS','models')).resolve()
+
+class BoundedBody:
+    """Reject oversized prediction bodies before JSON parsing."""
+    def __init__(self, app, max_bytes=262144):
+        self.app, self.max_bytes = app, max_bytes
+
+    async def __call__(self, scope, receive, send):
+        if scope['type'] != 'http' or scope['method'] != 'POST':
+            return await self.app(scope, receive, send)
+        body = bytearray()
+        while True:
+            message = await receive()
+            if message['type'] == 'http.disconnect':
+                return
+            body.extend(message.get('body', b''))
+            if len(body) > self.max_bytes:
+                await send({'type': 'http.response.start', 'status': 413, 'headers': [(b'content-type', b'application/json')]})
+                await send({'type': 'http.response.body', 'body': b'{"detail":"Request body too large"}'})
+                return
+            if not message.get('more_body', False):
+                break
+        async def replay():
+            nonlocal body
+            if body is not None:
+                data, body = bytes(body), None
+                return {'type': 'http.request', 'body': data, 'more_body': False}
+            return await receive()
+        return await self.app(scope, replay, send)
+
+app.add_middleware(BoundedBody)
+
 class Prediction(BaseModel):
     features: dict[str,StrictFloat|StrictInt|StrictStr|None]
 class URLPrediction(BaseModel):
@@ -25,6 +56,11 @@ def load(key):
     d=ROOT/key; return joblib.load(d/'pipeline.joblib'),json.loads((d/'schema.json').read_text())
 @app.get('/health')
 def health(): return {'status':'ok'}
+@app.get('/ready')
+def ready():
+    if not all((ROOT/k/'pipeline.joblib').is_file() and (ROOT/k/'schema.json').is_file() for k in SPECS):
+        raise HTTPException(503, 'Model artifacts missing')
+    return {'status':'ready', 'models':len(SPECS)}
 @app.get('/models')
 def models(): return [k for k in SPECS if (ROOT/k/'pipeline.joblib').is_file()]
 @app.get('/models/{key}/schema')
