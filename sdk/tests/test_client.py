@@ -69,5 +69,59 @@ class ClientTests(unittest.TestCase):
             self.assertEqual(main(['health']), 1)
             self.assertIn('offline', err.getvalue())
 
+    def test_timeout_malformed_and_oversized_responses(self):
+        from dataforge_ml_client.client import MAX_RESPONSE
+        with patch.object(self.client._opener, 'open', side_effect=TimeoutError('timed out')):
+            with self.assertRaises(DataForgeError) as ctx:
+                self.client.predict_url('https://secret.example/token=SUPER_SECRET_VALUE')
+            self.assertIn('Could not reach the API', str(ctx.exception))
+            self.assertNotIn('SUPER_SECRET_VALUE', str(ctx.exception))
+        for raw in (b'{bad json', b'\xff\xfe', b' ' * (MAX_RESPONSE + 1)):
+            with self.subTest(size=len(raw)):
+                with patch.object(self.client._opener, 'open', return_value=io.BytesIO(raw)):
+                    with self.assertRaises(DataForgeError) as ctx:
+                        self.client.health()
+                    if len(raw) > MAX_RESPONSE:
+                        self.assertIn('size limit', str(ctx.exception))
+                    else:
+                        self.assertIn('valid JSON', str(ctx.exception))
+
+    def test_non_success_http_statuses_hide_response_and_inputs(self):
+        secret_body = b'{"detail":"leaked-api-key-XYZ999","url":"https://private.example"}'
+        for status in (401, 429, 500, 503):
+            with self.subTest(status=status):
+                err = HTTPError('http://127.0.0.1:8000/phishing/predict-url', status, 'err', {}, io.BytesIO(secret_body))
+                with patch.object(self.client._opener, 'open', side_effect=err):
+                    with self.assertRaises(DataForgeError) as ctx:
+                        self.client.predict_url('https://sensitive.example/?token=ABC123')
+                    self.assertEqual(ctx.exception.status, status)
+                    msg = str(ctx.exception)
+                    self.assertIn(f'HTTP {status}', msg)
+                    self.assertNotIn('XYZ999', msg)
+                    self.assertNotIn('ABC123', msg)
+                    self.assertNotIn('sensitive.example', msg)
+
+    def test_cli_network_failures_exit_nonzero_without_leaking_inputs(self):
+        cases = (
+            TimeoutError('read timed out'),
+            HTTPError('http://127.0.0.1:8000/phishing/predict-url', 503, 'down', {}, io.BytesIO(b'SECRET_BODY_42')),
+            URLError('dns failed'),
+        )
+        for failure in cases:
+            with self.subTest(failure=type(failure).__name__):
+                stderr = io.StringIO()
+                with patch('urllib.request.OpenerDirector.open', side_effect=failure), redirect_stderr(stderr):
+                    code = main(['--base-url', 'http://127.0.0.1:8000', '--timeout', '1', 'url', 'https://victim.example/?key=MY_SECRET_KEY'])
+                self.assertEqual(code, 1)
+                output = stderr.getvalue()
+                self.assertTrue(output.startswith('Error: '), output)
+                self.assertNotIn('MY_SECRET_KEY', output)
+                self.assertNotIn('SECRET_BODY_42', output)
+                self.assertNotIn('victim.example', output)
+        stderr = io.StringIO()
+        with patch('urllib.request.OpenerDirector.open', return_value=io.BytesIO(b'not-json')), redirect_stderr(stderr):
+            self.assertEqual(main(['--base-url', 'http://127.0.0.1:8000', 'health']), 1)
+        self.assertIn('valid JSON', stderr.getvalue())
+
 if __name__ == '__main__':
     unittest.main()
