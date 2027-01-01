@@ -4,15 +4,21 @@ A lightweight, dependency-free Python SDK and CLI for the DataForge ML education
 
 [Benchmark Studio](https://faizan200991.github.io/DataForge-ML/) · [Prediction Lab](https://dataforge-ml-1zk4.onrender.com/studio/predict.html) · [REST API](https://dataforge-ml-1zk4.onrender.com/docs) · [Source](https://github.com/faizan200991/DataForge-ML)
 
-## Install from source
+## Install from PyPI
 
-Python 3.10 or newer. From the repository root:
+Python 3.10 or newer.
+
+```sh
+python -m pip install dataforge-ml-client
+```
+
+[PyPI project](https://pypi.org/project/dataforge-ml-client/). For development, install from the repository root:
 
 ```sh
 python -m pip install ./sdk
 ```
 
-The intended PyPI distribution is `dataforge-ml-client`. Once publication succeeds, install it with `python -m pip install dataforge-ml-client`. Do not install the unrelated `dataforge-ml` distribution.
+The published PyPI distribution is `dataforge-ml-client`. Do not install the unrelated `dataforge-ml` distribution.
 
 ## Python quickstart
 

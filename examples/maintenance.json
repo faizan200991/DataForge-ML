@@ -1,0 +1,8 @@
+{
+  "type": "L",
+  "air_temperature": 300,
+  "process_temperature": 310,
+  "rotational_speed": 1500,
+  "torque": 40,
+  "tool_wear": 100
+}

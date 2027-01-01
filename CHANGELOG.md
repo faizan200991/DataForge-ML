@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — documentation and developer onboarding
+
+- Add repository banner, actual benchmark screenshots and earlier local prediction captures.
+- Document published PyPI client, public endpoints, cold starts and self-hosting.
+- Add Python and Node.js integration examples and a synthetic maintenance input.
+
 ## Unreleased — SDK 0.3.0
 
 - Add lightweight Python API client and JSON command-line interface.
