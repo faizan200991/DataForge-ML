@@ -1,4 +1,5 @@
 """Local demonstration API. Only use model artifacts you generated and trust."""
+import hashlib
 import json
 import logging
 from time import perf_counter
@@ -94,14 +95,39 @@ class BatchPrediction(BaseModel):
     rows: list[Prediction] = Field(min_length=1,max_length=100)
 @lru_cache(maxsize=4)
 def load(key):
-    if key not in SPECS or not (ROOT/key/'pipeline.joblib').is_file(): raise HTTPException(404,'Model not installed')
-    d=ROOT/key; return joblib.load(d/'pipeline.joblib'),json.loads((d/'schema.json').read_text())
+    if key not in SPECS: raise HTTPException(404,'Model not installed')
+    try:
+        manifest=json.loads((ROOT/'manifest.json').read_text())
+        d=ROOT/key
+        pipeline_path=d/'pipeline.joblib'
+        schema_path=d/'schema.json'
+        for path in (pipeline_path,schema_path):
+            relative=path.relative_to(ROOT).as_posix()
+            expected=manifest['files'][relative]
+            digest=hashlib.sha256()
+            with path.open('rb') as artifact:
+                for chunk in iter(lambda:artifact.read(1024*1024),b''):
+                    digest.update(chunk)
+            if digest.hexdigest()!=expected: raise ValueError('Artifact checksum mismatch')
+        schema=json.loads(schema_path.read_text())
+        if not isinstance(schema,dict) or not schema or any(
+                not isinstance(name,str) or not isinstance(field,dict) or field.get('kind') not in {'number','category'}
+                for name,field in schema.items()):
+            raise ValueError('Invalid feature schema')
+        expected_classes=manifest['classes'][key]
+        if expected_classes!=[0,1]: raise ValueError('Invalid class metadata')
+        model=joblib.load(pipeline_path)
+        if list(model.classes_)!=expected_classes: raise ValueError('Unexpected class ordering')
+        if list(model.feature_names_in_)!=list(schema): raise ValueError('Feature schema mismatch')
+        return model,schema
+    except Exception as exc:
+        raise HTTPException(503,'Model artifacts missing or incompatible') from exc
 @app.get('/health')
 def health(): return {'status':'ok'}
 @app.get('/ready')
 def ready():
-    if not all((ROOT/k/'pipeline.joblib').is_file() and (ROOT/k/'schema.json').is_file() for k in SPECS):
-        raise HTTPException(503, 'Model artifacts missing')
+    for key in SPECS:
+        load(key)
     return {'status':'ready', 'models':len(SPECS)}
 @app.get('/models')
 def models(): return [k for k in SPECS if (ROOT/k/'pipeline.joblib').is_file()]

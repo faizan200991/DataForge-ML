@@ -25,6 +25,12 @@
     "credit/test_metrics.json": "2e805dad50394df7536f3814e287618195e3d09e801f1ed6f01600542b45f234",
     "credit/dataset.json": "731aa72e076b79ba6156e3a6d02f963715547e9a002dc7a1a8a08b54cd884081"
   },
+  "classes": {
+    "phishing": [0, 1],
+    "shoppers": [0, 1],
+    "maintenance": [0, 1],
+    "credit": [0, 1]
+  },
   "environment": {
     "numpy": "2.2.6",
     "pandas": "2.2.3",

@@ -1,5 +1,6 @@
 """Offline API boundary tests; mock inference, no real models or network."""
 import json
+import hashlib
 import logging
 import pytest
 import numpy as np
@@ -70,3 +71,70 @@ def test_request_metrics_exclude_exception_details(monkeypatch, caplog):
     assert json.loads(record.getMessage())['status'] == 500
     assert 'synthetic' not in record.getMessage()
     assert record.exc_info is None
+
+
+class CompatibleModel:
+    classes_ = np.array([0, 1])
+    feature_names_in_ = np.array(['torque', 'type'])
+
+
+@pytest.fixture
+def artifact_client(monkeypatch, tmp_path):
+    api.load.cache_clear()
+    monkeypatch.setattr(api, 'ROOT', tmp_path)
+    monkeypatch.setattr(api, 'SPECS', {'maintenance': {}})
+    model_dir = tmp_path / 'maintenance'
+    model_dir.mkdir()
+    pipeline = b'synthetic pipeline placeholder'
+    schema = b'{"torque":{"kind":"number"},"type":{"kind":"category"}}'
+    (model_dir / 'pipeline.joblib').write_bytes(pipeline)
+    (model_dir / 'schema.json').write_bytes(schema)
+    manifest = {
+        'files': {
+            'maintenance/pipeline.joblib': hashlib.sha256(pipeline).hexdigest(),
+            'maintenance/schema.json': hashlib.sha256(schema).hexdigest(),
+        },
+        'classes': {'maintenance': [0, 1]},
+    }
+    (tmp_path / 'manifest.json').write_text(json.dumps(manifest))
+    monkeypatch.setattr(api.joblib, 'load', lambda path: CompatibleModel())
+    yield TestClient(api.app)
+    api.load.cache_clear()
+
+
+def test_ready_validates_trusted_artifacts_and_metadata(artifact_client):
+    response = artifact_client.get('/ready')
+    assert response.status_code == 200
+    assert response.json() == {'status': 'ready', 'models': 1}
+
+
+@pytest.mark.parametrize('missing_artifact', ['pipeline.joblib', 'schema.json'])
+def test_missing_artifact_returns_503(artifact_client, tmp_path, missing_artifact):
+    (tmp_path / 'maintenance' / missing_artifact).unlink()
+    response = artifact_client.get('/ready')
+    assert response.status_code == 503
+    assert artifact_client.get('/models/maintenance/schema').status_code == 503
+
+
+def test_ready_returns_503_for_corrupt_artifact(artifact_client, tmp_path, monkeypatch):
+    (tmp_path / 'maintenance' / 'pipeline.joblib').write_bytes(b'corrupt')
+    monkeypatch.setattr(api.joblib, 'load', lambda path: pytest.fail('untrusted artifact was loaded'))
+    response = artifact_client.get('/ready')
+    assert response.status_code == 503
+
+
+@pytest.mark.parametrize('model', [
+    type('WrongClassOrderModel', (), {
+        'classes_': np.array([1, 0]),
+        'feature_names_in_': np.array(['torque', 'type']),
+    })(),
+    type('WrongSchemaModel', (), {
+        'classes_': np.array([0, 1]),
+        'feature_names_in_': np.array(['type', 'torque']),
+    })(),
+])
+def test_ready_returns_503_for_incompatible_metadata(artifact_client, monkeypatch, model):
+    api.load.cache_clear()
+    monkeypatch.setattr(api.joblib, 'load', lambda path: model)
+    response = artifact_client.get('/ready')
+    assert response.status_code == 503
