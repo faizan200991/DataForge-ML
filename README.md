@@ -41,6 +41,8 @@ DataForge ML is an MIT-licensed, end-to-end tabular machine learning benchmark a
 
 Dashboard captures use the actual exported benchmark data; inference captures are from earlier successful local tests. The current lab also supports CSV upload, templates, bounded batch predictions and CSV result exports. Click an image to enlarge it.
 
+[View animated screenshot tour](assets/demo-tour.gif) · [Release readiness and roadmap](planning/RELEASE_CHECKLIST.md).
+
 ## Quick start — Python SDK
 
 Python 3.10+; no training libraries or model files required for the remote client.
