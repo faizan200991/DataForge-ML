@@ -124,8 +124,12 @@ For local inference, use Python 3.13 in a fresh virtual environment:
 python -m pip install -r requirements-runtime.txt
 python scripts/fetch_release_models.py
 python scripts/smoke_inference.py
-python -m uvicorn dataforge_ml.api:app --host 127.0.0.1 --port 8000 --limit-concurrency 16
+python -m uvicorn dataforge_ml.api:app --host 127.0.0.1 --port 8000 --limit-concurrency 16 --no-access-log
 ```
+
+Each HTTP request emits an INFO JSON message on `uvicorn.error.dataforge` with only the method, route template, status and elapsed milliseconds (`duration_ms`). Early rejections and unknown paths use `unmatched`. Keep Uvicorn access logging disabled to avoid recording raw URLs. Review proxy logs and exception traces separately.
+
+The app stores no metrics files. Operators control retention at the log destination. Restrict access, rotate logs and delete them when the operational monitoring window ends.
 
 Open `http://127.0.0.1:8000/studio/` or `http://127.0.0.1:8000/docs`. The installer uses checksum-verified model artifacts from the pinned v0.2.0 model release.
 
