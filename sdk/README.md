@@ -43,6 +43,8 @@ print(client.predict_batch("maintenance", [features, {**features, "tool_wear": 1
 
 For self-hosting, use `DataForgeClient("http://127.0.0.1:8000")` with the repository's FastAPI server and trusted model artifacts. Non-local origins require HTTPS.
 
+If the CLI is missing or the first request times out, see [Windows setup and API troubleshooting](https://github.com/faizan200991/DataForge-ML/blob/main/DEPLOYMENT.md#troubleshooting).
+
 ## CLI
 
 ```sh

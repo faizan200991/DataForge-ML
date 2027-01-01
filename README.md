@@ -49,6 +49,8 @@ Images show actual benchmark exports and earlier local inference examples. Click
 
 ## Quick start
 
+Having trouble on Windows or waiting for a first response? [Check your Python environment, API address and service readiness](DEPLOYMENT.md#troubleshooting).
+
 Python 3.10+ for the lightweight remote client; no training dependencies required.
 
 ```bash
