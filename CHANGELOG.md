@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — SDK 0.3.0
+
+- Add lightweight Python API client and JSON command-line interface.
+- Add SDK tests, package metadata and manual PyPI trusted-publishing workflow.
+
 ## Unreleased — prediction lab improvements
 
 - Add CSV templates, strict input parsing, batch result tables and CSV exports.

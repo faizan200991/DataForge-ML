@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataforge-ml-client"
+version = "0.3.0"
+description = "Lightweight Python client and CLI for DataForge ML benchmark inference"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Zikrullah Faizan"}]
+keywords = ["machine-learning", "inference", "fastapi", "sdk", "data-science"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Intended Audience :: Developers"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://faizan200991.github.io/DataForge-ML/"
+Repository = "https://github.com/faizan200991/DataForge-ML"
+Issues = "https://github.com/faizan200991/DataForge-ML/issues"
+Documentation = "https://dataforge-ml-1zk4.onrender.com/docs"
+
+[project.scripts]
+dataforge-ml = "dataforge_ml_client.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
