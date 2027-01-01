@@ -1,0 +1,26 @@
+name: Release artifacts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install build cyclonedx-bom==9.0.2
+      - run: python -m build sdk --outdir dist
+      - run: |
+          python -m venv "$RUNNER_TEMP/release-env"
+          "$RUNNER_TEMP/release-env/bin/python" -m pip install --no-deps dist/*.whl
+      - run: cyclonedx-py environment "$RUNNER_TEMP/release-env" --spec-version 1.6 --output-format JSON --output-file dist/dataforge-ml-sbom.cdx.json
+      - run: python scripts/generate_sha256_manifest.py dist
+      - run: cd dist && sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-artifacts
+          path: dist/
+          if-no-files-found: error
