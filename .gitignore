@@ -11,3 +11,9 @@ __pycache__/
 workspace/
 artifacts/
 .DS_Store
+/models/credit/
+/models/maintenance/
+/models/phishing/
+/models/shoppers/
+/models/environment.json
+/models/summary.json
