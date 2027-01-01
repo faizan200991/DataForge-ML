@@ -1,40 +1,36 @@
 # Changelog
 
-## Unreleased — documentation and developer onboarding
+Notable changes to the DataForge ML repository are documented here. Repository releases, the independently packaged Python SDK, and frozen model artifacts have separate version numbers.
 
-- Add repository banner, actual benchmark screenshots and earlier local prediction captures.
-- Document published PyPI client, public endpoints, cold starts and self-hosting.
-- Add Python and Node.js integration examples and a synthetic maintenance input.
+## [1.0.0] — 2027-01-01 (Educational release)
 
-## Unreleased — SDK 0.3.0
+### Added
+- Four reproducible tabular ML pipelines, dataset adapters, 24 original benchmark combinations and 36 visualizations covering 111,281 cleaned records.
+- Static Benchmark Studio with dataset comparison and downloadable benchmark results.
+- FastAPI inference service, schema-driven Prediction Lab, bounded CSV and URL batch inference, templates and result exports.
+- Docker distribution, verified model installer and public Render deployment instructions.
+- Lightweight Python SDK and CLI distributed on PyPI as `dataforge-ml-client` 0.3.0; Python and JavaScript integration examples.
+- Model cards, external phishing validation and a fifth notebook for the experimental V2 study.
+- Linux runtime dependency audit and constrained-container HTTP smoke checks, with recorded evidence.
+- Contributor roadmap, community policies, project guide, screenshots, banner and animated screenshot tour.
 
-- Add lightweight Python API client and JSON command-line interface.
-- Add SDK tests, package metadata and manual PyPI trusted-publishing workflow.
+### Changed
+- Separated serving dependencies from training and visualization packages; tested updated FastAPI and Starlette without replacing the frozen ML artifacts.
+- Improved input handling, bounded batch workflows and readiness retry diagnostics.
+- Expanded SDK network/error/privacy tests and archive integrity checks (thanks to @alessiocapelli9-max for PRs #49 and #50).
+- Consolidated documentation and release guidance for the first official educational release.
 
-## Unreleased — prediction lab improvements
+### Known limitations
+- The deployed phishing model has an 89.45% false-positive rate on the domain-filtered external sample. The experimental V2 candidate performed worse and is not deployed.
+- Model scores are not necessarily calibrated. Predictions are for educational use, not security, lending or industrial safety decisions.
+- Free hosting can sleep. Authentication, per-client quotas and sustained-load capacity remain future work.
+- Python dependency audit results are point-in-time; the development environment retains a documented Pillow advisory. See [security review](planning/SECURITY_REVIEW.md).
 
-- Add CSV templates, strict input parsing, batch result tables and CSV exports.
-- Add bounded URL batch inference and smoke checks.
-- Improve feature labels, categorical selectors and score display.
-- Configure verified Render service origin.
+### Version compatibility
+- Repository software: v1.0.0.
+- Frozen model archive: [v0.2.0](https://github.com/faizan200991/DataForge-ML/releases/tag/v0.2.0), unchanged.
+- Independent PyPI SDK: [0.3.0](https://pypi.org/project/dataforge-ml-client/), unchanged.
 
-## Unreleased — hosted inference preview
+The v1.0.0 tag is the first official educational software release, not a production safety or availability certification.
 
-- Add Docker packaging, verified release model installer and deployment guide.
-- Enable same-origin hosted prediction and configurable GitHub Pages link.
-- Bound POST body size and add model-file readiness endpoint.
-
-## Unreleased — local inference
-
-- Add schema-driven local Prediction Lab and bounded batch endpoint.
-- Record exported model artifact checksums and add an inference smoke script.
-- Serve benchmark and prediction pages from the local API; static Pages remains benchmark-only.
-
-## Unreleased — benchmark publication
-
-- Publish the four completed benchmark exports, 24 CV leaderboard entries and 36 figures.
-- Add an offline benchmark dashboard with dataset views, metric comparison, and downloadable result files.
-- Document dataset limitations and the distinction between CV and held-out results.
-
-## Unreleased
-- Initial dataset adapters, four Colab workflows, benchmark engine, local inference API scaffold and GitHub contribution setup.
+[1.0.0]: https://github.com/faizan200991/DataForge-ML/releases/tag/v1.0.0

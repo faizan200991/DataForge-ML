@@ -2,19 +2,21 @@
 
 ## Evidence
 
-- Initial local audit reported 17 entries (including repeated IDs) across Starlette, pytest and Pillow. The upgraded Windows release-candidate environment passed 22 core tests and all four model smoke checks; only Pillow remained in that audit.
-- The separate Windows inference runtime excluded plotting/testing dependencies and reported no known vulnerabilities. The audited Linux image also excluded Pillow, Matplotlib, Seaborn and pytest and the [Linux workflow](https://github.com/faizan200991/DataForge-ML/actions/runs/53082041833) completed successfully at commit `15e4983`. The raw Linux audit JSON is not included in this update and should be retained after review. This is a Python dependency audit, not an OS image scan or a security certification.
-- The [HTTP report](../validation/runtime/http.json) records 13/13 passing checks, including four concurrent requests, invalid input rejection and a 100-row batch at 512 MB / one CPU. Startup succeeded after one initial connection reset. No public load or penetration test was performed.
-- Two contributed PRs added SDK error handling tests and archive checks. The maintainer's isolated integration test passed 31 core tests and verified installation of 22 published files.
+- Initial local audit reported 17 vulnerability entries (including repeated IDs) across Starlette, pytest and Pillow. Updated web-framework and test dependencies passed compatibility tests with the frozen ML models unchanged. The remaining development advisory is discussed below.
+- The separate Windows inference runtime excluded visualization/testing dependencies and reported no known vulnerabilities. The [Linux workflow](https://github.com/faizan200991/DataForge-ML/actions/runs/53082041833) completed successfully at commit `15e4983`. Its [audit report](../validation/runtime/audit.json), supplied by the maintainer, lists 37 installed Python packages with no reported vulnerabilities and no fixes. Pillow, Matplotlib, Seaborn and pytest were absent from the audited serving image.
+- The [HTTP report](../validation/runtime/http.json) records 13/13 passing checks with a 512 MB memory limit and one CPU, including a 100-row batch, four concurrent requests and invalid input rejection. A bounded readiness retry recovered from an initial connection reset.
+- Two contributed PRs improved SDK error handling tests and archive checks. Maintainer integration tests verified 22 installed release files, 31 passing core tests, 13 passing SDK tests and all four inference pipelines.
 
-## Existing safeguards and gaps
+The dependency audit covers installed Python packages at a particular commit and date. It is not an OS image scan, load test, penetration test or certification. The currently deployed hosting environment is not independently scanned by this workflow.
 
-The API caps POST bodies at 256 KiB before JSON parsing, accepts batches of at most 100, validates schema and numeric values, and restricts URL input to HTTP(S). URL processing is lexical; it does not visit the submitted address. Docker uses a non-root user, one-thread numerical library settings and Uvicorn's configured concurrency limit of 16. Model installation checks published hashes and archive structure. These controls reduce risk but do not ensure availability, prevent all abuse or make pickle artifacts safe from untrusted publishers.
+## Safeguards and gaps
 
-The public demo has no verified per-client quotas, authentication, sustained-load capacity, request-body deadline or abuse monitoring. A concurrency cap is not rate limiting. Do not send sensitive records, tokens, or private URLs. Provider logs and hosting configuration have not been independently audited. Maintain the existing backlog for rate limits, privacy-safe metrics, request deadlines and controlled capacity testing; restrict access or self-host if demand exceeds demo capacity. Do not advertise a production service or SLA.
+The API validates schema and numeric inputs, limits JSON request bodies to 256 KiB and batches to 100 rows, and accepts HTTP(S) URL inputs for lexical parsing without visiting submitted sites. Docker uses a non-root user, one-thread numerical library settings and Uvicorn's configured concurrency limit of 16. Model installation verifies published hashes and archive structure.
 
-The development/training environment retains the Pillow advisory CVE-2026-137940 as reported in the local audit; a fixed distribution was unavailable in the maintainer's package index. Keep it separate from serving and reassess before processing untrusted images. Preserve the frozen ML versions and verify hashes before using the models.
+The public demo has no verified per-client quotas, authentication, sustained-load capacity, request-body deadline or abuse monitoring. A concurrency cap is not rate limiting. Do not send sensitive records, tokens or private URLs. Provider logs and configuration have not been independently audited. Keep rate limiting, privacy-safe metrics, request deadlines and capacity testing in the backlog; restrict access or self-host if necessary. No SLA is offered.
+
+The development/training environment retains the previously reported Pillow advisory CVE-2026-137940. A fixed distribution was unavailable from the maintainer's package index during review. Keep that environment separate from serving and reassess before processing untrusted images. Preserve compatible ML dependencies and never load untrusted pickle/joblib files.
 
 ## Release decision
 
-The evidence supports a scoped educational software release after the final repository tests, audit artifact review, README review and exact-commit tagging. It does not support a production readiness or model safety claim. The failed external phishing V2 experiment is documented and not promoted.
+The evidence supports a scoped educational software release after final documentation review, CI and exact-commit tagging. It does not establish production readiness or model safety. The failed external phishing V2 experiment is documented and not deployed. See [SECURITY.md](../SECURITY.md) for private vulnerability reporting.
