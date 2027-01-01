@@ -1,0 +1,58 @@
+{
+  "url_length": {
+    "kind": "number",
+    "nullable": true
+  },
+  "host_length": {
+    "kind": "number",
+    "nullable": true
+  },
+  "path_length": {
+    "kind": "number",
+    "nullable": true
+  },
+  "query_length": {
+    "kind": "number",
+    "nullable": true
+  },
+  "dot_count": {
+    "kind": "number",
+    "nullable": true
+  },
+  "hyphen_count": {
+    "kind": "number",
+    "nullable": true
+  },
+  "digit_count": {
+    "kind": "number",
+    "nullable": true
+  },
+  "at_count": {
+    "kind": "number",
+    "nullable": true
+  },
+  "percent_count": {
+    "kind": "number",
+    "nullable": true
+  },
+  "slash_count": {
+    "kind": "number",
+    "nullable": true
+  },
+  "https": {
+    "kind": "number",
+    "nullable": true
+  },
+  "subdomain_count": {
+    "kind": "number",
+    "nullable": true
+  },
+  "has_query": {
+    "kind": "number",
+    "nullable": true
+  },
+  "host_digit_count": {
+    "kind": "number",
+    "nullable": true
+  }
+}

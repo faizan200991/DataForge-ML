@@ -1,0 +1,14 @@
+{
+  "sha256": "bca2d3bedac349db6832fca01629d2f80488603d8af2a11169134b9f0101be49",
+  "schema_sha256": "e6828f7d6a535aa59bfc1cec6ddbe9037f72841e92a4edc8dc3319ac34276806",
+  "threshold": 0.1286271441366416,
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.4.2",
+    "tldextract": "5.3.0",
+    "ucimlrepo": "0.0.7"
+  },
+  "status": "experimental_not_deployed"
+}
