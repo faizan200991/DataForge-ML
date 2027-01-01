@@ -48,6 +48,8 @@ class Prediction(BaseModel):
     features: dict[str,StrictFloat|StrictInt|StrictStr|None]
 class URLPrediction(BaseModel):
     url: str = Field(min_length=1,max_length=8192)
+class URLBatchPrediction(BaseModel):
+    rows: list[URLPrediction] = Field(min_length=1,max_length=100)
 class BatchPrediction(BaseModel):
     rows: list[Prediction] = Field(min_length=1,max_length=100)
 @lru_cache(maxsize=4)
@@ -95,6 +97,10 @@ def phishing(body:URLPrediction):
     f,_=url_features(body.url)
     if f is None: raise HTTPException(422,'Invalid URL')
     return predict_features('phishing',f)
+
+@app.post('/phishing/predict-url/batch')
+def phishing_batch(body:URLBatchPrediction):
+    return {'model':'phishing','results':[phishing(row) for row in body.rows]}
 
 @app.post('/models/{key}/predict/batch')
 def batch(key:str,body:BatchPrediction):

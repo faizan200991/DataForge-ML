@@ -6,9 +6,9 @@ Reproducible tabular classification benchmarks, data validation, exploratory ana
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![Status](https://img.shields.io/badge/status-early%20development-orange)
 
-> Benchmark results are now available from the completed Colab run. The static Benchmark Studio is included; a local Prediction Lab is included. Model binaries are distributed separately; hosted inference deployment instructions are available; custom CSV training is not published.
+> Benchmark results are now available from the completed Colab run. The static Benchmark Studio is included; a hosted Prediction Lab is included. Model binaries are distributed separately; hosted inference deployment instructions are available; custom CSV training is not published.
 
-[Explore Benchmark Studio online](https://faizan200991.github.io/DataForge-ML/) · [Local Prediction Lab instructions](#local-api) · [Raw benchmark results](docs/benchmarks/) · [Dataset provenance](datasets/README.md)
+[Explore Benchmark Studio online](https://faizan200991.github.io/DataForge-ML/) · [Live Prediction Lab](https://dataforge-ml-1zk4.onrender.com/studio/predict.html) · [API documentation](https://dataforge-ml-1zk4.onrender.com/docs) · [Model release](https://github.com/faizan200991/DataForge-ML/releases/tag/v0.2.0) · [Local setup](#local-api) · [Raw benchmark results](docs/benchmarks/) · [Dataset provenance](datasets/README.md)
 
 Open `docs/index.html` in your browser for an interactive, offline dashboard. No npm install required. For GitHub Pages, publish from `main` → `/docs`.
 
@@ -91,11 +91,13 @@ Extract `dataforge-models.zip` into `models/` (each dataset folder must contain 
 ```sh
 python -m uvicorn dataforge_ml.api:app --host 127.0.0.1 --port 8000
 ```
-Open `http://127.0.0.1:8000/studio/predict.html` for the local Prediction Lab, or `http://127.0.0.1:8000/docs` for interactive API documentation. Before serving, run `python scripts/smoke_inference.py` to check all four trusted pipelines. The pinned environment supports Python 3.13, matching the export; Python 3.14 is not supported by these pins. `GET /models`, `GET /models/{key}/schema`, `GET /models/{key}/metrics`, `POST /models/{key}/predict`, `POST /models/{key}/predict/batch` (up to 100 rows), and `POST /phishing/predict-url` are supported. Never load untrusted serialized models. API is local-only by default.
+Open `http://127.0.0.1:8000/studio/predict.html` for the local Prediction Lab, or `http://127.0.0.1:8000/docs` for interactive API documentation. Before serving, run `python scripts/smoke_inference.py` to check all four trusted pipelines. The pinned environment supports Python 3.13, matching the export; Python 3.14 is not supported by these pins. `GET /models`, `GET /models/{key}/schema`, `GET /models/{key}/metrics`, `POST /models/{key}/predict`, `POST /models/{key}/predict/batch` (up to 100 rows), and `POST /phishing/predict-url` are supported. Never load untrusted serialized models. Local startup binds to localhost; the hosted educational demo is public.
 
 ## Contribute
-See [CONTRIBUTING](CONTRIBUTING.md), [security](SECURITY.md) and the issue tracker. Available: static Benchmark Studio. Available locally: Prediction Lab and bounded batch inference. Docker deployment is available as a preview; see [deployment instructions](DEPLOYMENT.md). Planned: model cards, further validation, optional React migration and additional dataset adapters. The code is MIT; datasets have their own attribution requirements.
+See [CONTRIBUTING](CONTRIBUTING.md), [security](SECURITY.md) and the issue tracker. Available: static Benchmark Studio. Available: Prediction Lab and bounded batch inference. Docker deployment is available as a preview; see [deployment instructions](DEPLOYMENT.md). Planned: model cards, further validation, optional React migration and additional dataset adapters. The code is MIT; datasets have their own attribution requirements.
 
 ## Public inference preview
+
+[Open Prediction Lab](https://dataforge-ml-1zk4.onrender.com/studio/predict.html). Select single prediction or CSV batch mode, download the matching sample template, upload 1–100 synthetic rows (maximum 128 KiB), and export predictions as CSV. URL batch inference uses `POST /phishing/predict-url/batch`. Do not submit private or real credit data. Hosted free service can sleep; the first request may be slower.
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for the Docker-based Render setup and verified release artifact installation. The static dashboard remains available separately.

@@ -29,5 +29,9 @@ for key in keys:
 url=client.post('/phishing/predict-url',json={'url':'https://example.com/'})
 assert url.status_code==200,url.text
 assert client.post('/phishing/predict-url',json={'url':'ftp://example.com/'}).status_code==422
+urls=client.post('/phishing/predict-url/batch',json={'rows':[{'url':'https://example.com/'},{'url':'https://example.org/'}]})
+assert urls.status_code==200 and len(urls.json()['results'])==2,urls.text
+assert client.post('/phishing/predict-url/batch',json={'rows':[]}).status_code==422
 assert client.get('/studio/predict.html').status_code==200
+assert client.get('/studio/csv.js').status_code==200
 print('All four pipelines, batch inference, URL parsing and local UI route passed.')

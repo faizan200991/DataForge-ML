@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — prediction lab improvements
+
+- Add CSV templates, strict input parsing, batch result tables and CSV exports.
+- Add bounded URL batch inference and smoke checks.
+- Improve feature labels, categorical selectors and score display.
+- Configure verified Render service origin.
+
 ## Unreleased — hosted inference preview
 
 - Add Docker packaging, verified release model installer and deployment guide.

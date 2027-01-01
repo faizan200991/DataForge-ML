@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const c=require('../docs/csv.js');
+const s={url:{kind:'category'},num:{kind:'number'}};
+assert.deepEqual(c.records('\uFEFFnum,url\r\n1.2,"https://example.com/a,b"\r\n',s),[{num:1.2,url:'https://example.com/a,b'}]);
+assert.deepEqual(c.parse(c.encode([['a','b'],['a"b','x\ny']])),[['a','b'],['a"b','x\ny']]);
+assert.deepEqual(c.records('num,url\n,\n',s),[{num:null,url:null}]);
+assert.throws(()=>c.records('num,url\nNaN,x',s));
+assert.throws(()=>c.records('num,num\n1,2',s));
+assert.throws(()=>c.records('num,url\n1',s));
+assert.throws(()=>c.parse('"unclosed'));
+assert.throws(()=>c.records('num,url\n'+Array(101).fill('1,x').join('\n'),s));
+console.log('CSV checks passed (8 assertions)');
