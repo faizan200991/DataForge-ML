@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — local inference
+
+- Add schema-driven local Prediction Lab and bounded batch endpoint.
+- Record exported model artifact checksums and add an inference smoke script.
+- Serve benchmark and prediction pages from the local API; static Pages remains benchmark-only.
+
 ## Unreleased — benchmark publication
 
 - Publish the four completed benchmark exports, 24 CV leaderboard entries and 36 figures.

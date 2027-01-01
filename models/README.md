@@ -1,2 +1,4 @@
 # Models
-No pretrained models yet. Notebook 04 generates trusted local joblib pipelines plus a dependency manifest and schemas. Distribute reviewed artifacts separately as release assets; never unpickle untrusted models. Models are educational benchmarks, not production-validated decision systems.
+Four exported pipelines are available in the separately supplied `dataforge-models.zip`. Extract that ZIP directly into this directory. The ZIP is not committed to Git. See `manifest.json` for its SHA-256 and dependency versions. Only load your own trusted joblib files. A checksum verifies consistency, not safety.
+
+Run `python scripts/smoke_inference.py` from the repository root with the pinned environment. Models are educational, not validated for security, lending, or industrial safety decisions.

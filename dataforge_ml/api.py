@@ -7,14 +7,18 @@ import joblib
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field, StrictFloat, StrictInt, StrictStr
 from .data import SPECS, url_features
-app=FastAPI(title='DataForge ML',version='0.1.0')
+app=FastAPI(title='DataForge ML',version='0.2.0')
 ROOT=Path(os.environ.get('DATAFORGE_MODELS','models')).resolve()
 class Prediction(BaseModel):
-    features: dict[str,float|str|None]
+    features: dict[str,StrictFloat|StrictInt|StrictStr|None]
 class URLPrediction(BaseModel):
-    url: str
+    url: str = Field(min_length=1,max_length=8192)
+class BatchPrediction(BaseModel):
+    rows: list[Prediction] = Field(min_length=1,max_length=100)
 @lru_cache(maxsize=4)
 def load(key):
     if key not in SPECS or not (ROOT/key/'pipeline.joblib').is_file(): raise HTTPException(404,'Model not installed')
@@ -45,6 +49,24 @@ def predict(key:str,body:Prediction): return predict_features(key,body.features)
 @app.post('/phishing/predict-url')
 def phishing(body:URLPrediction):
     if len(body.url)>8192: raise HTTPException(422,'URL too long')
+    from urllib.parse import urlsplit
+    try:
+        parsed=urlsplit(body.url.strip() if '://' in body.url else 'http://'+body.url.strip())
+        if parsed.scheme.lower() not in ('http','https') or not parsed.hostname or any(c.isspace() for c in parsed.netloc):
+            raise ValueError('Invalid HTTP(S) URL')
+    except ValueError as exc:
+        raise HTTPException(422,'Invalid HTTP(S) URL') from exc
     f,_=url_features(body.url)
     if f is None: raise HTTPException(422,'Invalid URL')
     return predict_features('phishing',f)
+
+@app.post('/models/{key}/predict/batch')
+def batch(key:str,body:BatchPrediction):
+    return {'model':key,'results':[predict_features(key,row.features) for row in body.rows]}
+
+# Serve the static dashboard and live playground from the same local origin.
+STUDIO=Path(__file__).resolve().parent.parent/'docs'
+if (STUDIO/'index.html').is_file():
+    @app.get('/',include_in_schema=False)
+    def home(): return RedirectResponse('/studio/')
+    app.mount('/studio',StaticFiles(directory=STUDIO,html=True),name='studio')

@@ -1,0 +1,39 @@
+{
+  "artifact": "dataforge-models.zip",
+  "sha256": "ce6e5fb54ffde2aeaa4a883cd0ce4dc58db6639e656309c96ceb9d3dea4f0c79",
+  "files": {
+    "environment.json": "463c64c3e496bf86bfe14831f577484e6a81adb7fb2c4f04b1c4cb9b602a3e5c",
+    "summary.json": "f06982741f588406c11c319a7347a926f8593858114679edb918f8f39e058b65",
+    "phishing/pipeline.joblib": "3bb4a573d0b2391aefaf2a94a04817ab1fad913961471e3001ace13c93c01171",
+    "phishing/schema.json": "e6828f7d6a535aa59bfc1cec6ddbe9037f72841e92a4edc8dc3319ac34276806",
+    "phishing/selection.json": "175d605a75c73d8ef9eeb96ebca2625db40693e1a2734e59336f6922a7933fa0",
+    "phishing/test_metrics.json": "711b0162726e44d385c783786eab463d776a77dde45ee97031f349dfb820d783",
+    "phishing/dataset.json": "03097611b84b2ce681d49797c66a7007c177cec747de116e445e59e05e39a17e",
+    "shoppers/pipeline.joblib": "f01b71f25edf4fc94daaf6aa6ff6bb9695b709240efd984212ced76232cc1489",
+    "shoppers/schema.json": "4517a5962977ab4cd44272a31a9045df849d114681913656be6aed6bc3d300c2",
+    "shoppers/selection.json": "2a0826ed144d1aed2484ede7f805b9b91eee3cd0cd564143b415d660e5b780fd",
+    "shoppers/test_metrics.json": "c8a2278e923060b81a4331bc04350f0bf57d26f336a2d1aec284bd03ba0fd3c1",
+    "shoppers/dataset.json": "04d83355a8d215d7ac9e72f2b1bcc5b6c4915c6d0652a599332e4f3e15579f7f",
+    "maintenance/pipeline.joblib": "8b710141043a24cf04555fc63c9f7e79b75c86d4076890e68d2cc37495de26c4",
+    "maintenance/schema.json": "bb604b5942c83c325030f5cebf75b36d46893869c20abd045540cf5426e68805",
+    "maintenance/selection.json": "d0cdc60aed332b3e5958ae38140dbf87e93425bae0446aec502ce51cb9a5fea4",
+    "maintenance/test_metrics.json": "92b02cf1e24418c7c4e3b1237e8e06dc8fb52fd3c76765a376ea2aa585e756db",
+    "maintenance/dataset.json": "5db3a64319dbe7027869f8b47c020040768bf65c7088ccc38b3c5665c7fc8cab",
+    "credit/pipeline.joblib": "72a9999b14f29483e1828e80050c387b838b04422fa3c6402e65a11b0b991452",
+    "credit/schema.json": "ad3480c651bc401c9b582cdf41da025d8c8677b5f861d4fd8b527edaa69fcc23",
+    "credit/selection.json": "0dc8f897898a6858e6176d521f77112d20ed86670cb7ddd5cba102ef55d16deb",
+    "credit/test_metrics.json": "2e805dad50394df7536f3814e287618195e3d09e801f1ed6f01600542b45f234",
+    "credit/dataset.json": "731aa72e076b79ba6156e3a6d02f963715547e9a002dc7a1a8a08b54cd884081"
+  },
+  "environment": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.4.2",
+    "tldextract": "5.3.0",
+    "ucimlrepo": "0.0.7",
+    "matplotlib": "3.10.1",
+    "seaborn": "0.13.2",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]"
+  }
+}
