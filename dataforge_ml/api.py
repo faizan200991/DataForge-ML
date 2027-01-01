@@ -16,6 +16,12 @@ from pydantic import BaseModel, Field, StrictFloat, StrictInt, StrictStr
 from .data import SPECS, url_features
 app=FastAPI(title='DataForge ML',version='0.2.0')
 ROOT=Path(os.environ.get('DATAFORGE_MODELS','models')).resolve()
+MODEL_ARTIFACTS = {
+    'phishing': ('phishing/pipeline.joblib', 'phishing/schema.json'),
+    'shoppers': ('shoppers/pipeline.joblib', 'shoppers/schema.json'),
+    'maintenance': ('maintenance/pipeline.joblib', 'maintenance/schema.json'),
+    'credit': ('credit/pipeline.joblib', 'credit/schema.json'),
+}
 
 class BoundedBody:
     """Reject oversized prediction bodies before JSON parsing."""
@@ -98,11 +104,10 @@ def load(key):
     if key not in SPECS: raise HTTPException(404,'Model not installed')
     try:
         manifest=json.loads((ROOT/'manifest.json').read_text())
-        d=ROOT/key
-        pipeline_path=d/'pipeline.joblib'
-        schema_path=d/'schema.json'
-        for path in (pipeline_path,schema_path):
-            relative=path.relative_to(ROOT).as_posix()
+        pipeline_relative,schema_relative=MODEL_ARTIFACTS[key]
+        pipeline_path=ROOT/pipeline_relative
+        schema_path=ROOT/schema_relative
+        for relative,path in ((pipeline_relative,pipeline_path),(schema_relative,schema_path)):
             expected=manifest['files'][relative]
             digest=hashlib.sha256()
             with path.open('rb') as artifact:
