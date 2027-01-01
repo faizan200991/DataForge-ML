@@ -6,7 +6,11 @@ Reproducible tabular classification benchmarks, data validation, exploratory ana
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![Status](https://img.shields.io/badge/status-early%20development-orange)
 
-> Early development: real benchmark results and pretrained models have not yet been published. Dashboard and custom CSV training are planned, not shipped.
+> Benchmark results are now available from the completed Colab run. The static Benchmark Studio is included; pretrained model binaries, hosted inference and custom CSV training are not yet published.
+
+[Explore Benchmark Studio locally](docs/index.html) · [Raw benchmark results](docs/benchmarks/) · [Dataset provenance](datasets/README.md)
+
+Open `docs/index.html` in your browser for an interactive, offline dashboard. No npm install required. For GitHub Pages, publish from `main` → `/docs`.
 
 ## What works in this starter
 - Four UCI dataset adapters with documented feature exclusions and domain-disjoint phishing validation.
@@ -24,7 +28,7 @@ flowchart LR
  E --> F[Held-out evaluation]
  F --> G[Report and model export]
  G --> H[Local REST inference]
- G -. planned .-> I[Dashboard]
+ G --> I[Benchmark Studio]
 ```
 
 ## Run in Google Colab
@@ -51,15 +55,36 @@ python -m dataforge_ml.workflow export
 ```
 Use `--datasets shoppers` on every stage for a smaller smoke run. `--phishing-cap 0` in the prepare stage uses all source phishing rows; default is 60,000 sampled before cleaning. Training uses a small grid; `--no-tune` is available for a smoke run. Export produces two ZIPs: report-only and model artifacts. Do not commit raw data or binaries.
 
-## Benchmarks
-| Dataset | Source rows | Result |
-|---|---:|---|
-| PhiUSIIL phishing | 235,795 | Pending |
-| Online shoppers | 12,330 | Pending |
-| AI4I maintenance | 10,000 | Pending |
-| Credit default | 30,000 | Pending |
+## Benchmarks — Colab export (1 January 2027)
 
-See [data provenance and limitations](datasets/README.md). Results will be added after reproducible execution. Model scores are not guarantees or calibrated probabilities. Financial and industrial examples are educational only.
+**111,281 cleaned rows · 24 model–dataset combinations · 22,904 held-out rows · 36 figures**
+
+| Dataset | Selected model | Clean rows | Test accuracy | F1 | ROC-AUC | Average precision |
+|---|---|---:|---:|---:|---:|---:|
+| [PhiUSIIL phishing](docs/benchmarks/phishing/test_metrics.json) | Extra Trees | 59,978 | 98.51% | 98.33% | 99.74% | 99.82% |
+| [Online shoppers](docs/benchmarks/shoppers/test_metrics.json) | Histogram Gradient Boosting | 12,205 | 68.87% | 42.60% | 78.63% | 36.61% |
+| [AI4I maintenance](docs/benchmarks/maintenance/test_metrics.json) | Histogram Gradient Boosting | 10,000 | 97.90% | 71.62% | 96.91% | 83.29% |
+| [Credit default](docs/benchmarks/credit/test_metrics.json) | Histogram Gradient Boosting | 29,098 | 77.35% | 53.30% | 77.53% | 54.59% |
+
+Selection: three-fold training cross-validation by average precision (excluding dummy baseline); test results are for selected models only. Threshold 0.5. The phishing split is domain-grouped and uses a 60,000-row source sample. Other splits are stratified. See [complete outputs](docs/benchmarks/) and [environment](docs/benchmarks/environment.json).
+
+### Benchmark visualizations
+
+| Phishing ROC | Maintenance precision–recall |
+|---|---|
+| ![Phishing ROC](docs/benchmarks/phishing/roc.png) | ![Maintenance PR](docs/benchmarks/maintenance/precision_recall.png) |
+| **Shoppers confusion matrix** | **Credit model comparison (training CV)** |
+| ![Shoppers confusion matrix](docs/benchmarks/shoppers/confusion_matrix.png) | ![Credit model comparison](docs/benchmarks/credit/model_comparison.png) |
+
+### Limitations
+
+- Phishing: HTTPS dominates permutation importance. This may reflect source-specific collection patterns; independent temporal/external evaluation is required. A high score is not evidence that HTTPS guarantees safety.
+- Shoppers: test accuracy (68.87%) is below the always-negative baseline (84.35%), but average precision is 36.61% versus 15.65% no-skill baseline. Threshold tradeoffs matter.
+- Maintenance: synthetic dataset, only 68 positive held-out examples. Not validated for operational safety.
+- Credit: historical data; demographic fields excluded, but fairness has not been established. Not intended for lending decisions.
+- All four exceed their no-skill average-precision baselines. Scores are not necessarily calibrated; no independent reproduction or external validation has been performed.
+
+See [data provenance and limitations](datasets/README.md). Raw datasets and model binaries are not included in this update.
 
 ## Local API
 Extract `dataforge-models.zip` into `models/` (each dataset folder must contain its pipeline and schema). Match dependency versions in the exported environment manifest. Run:
@@ -69,4 +94,4 @@ python -m uvicorn dataforge_ml.api:app --host 127.0.0.1 --port 8000
 Open `http://127.0.0.1:8000/docs` for interactive API documentation. `GET /models`, `GET /models/{key}/schema`, `GET /models/{key}/metrics`, `POST /models/{key}/predict`, and `POST /phishing/predict-url` are supported. Never load untrusted serialized models. API is local-only by default.
 
 ## Contribute
-See [CONTRIBUTING](CONTRIBUTING.md), [security](SECURITY.md) and the issue tracker. Planned: React dashboard, batch inference, model cards, Docker, additional dataset adapters. The code is MIT; datasets have their own attribution requirements.
+See [CONTRIBUTING](CONTRIBUTING.md), [security](SECURITY.md) and the issue tracker. Available: static Benchmark Studio. Planned: live prediction UI, optional React migration, batch inference, model cards, Docker, additional dataset adapters. The code is MIT; datasets have their own attribution requirements.

@@ -1,0 +1,30 @@
+{
+  "dataset": "phishing",
+  "uci_id": 967,
+  "source": "https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset",
+  "positive_class": "phishing",
+  "source_rows": 235795,
+  "downloaded_rows_used_before_cleaning": 60000,
+  "clean_rows": 59978,
+  "train_rows": 47335,
+  "test_rows": 12643,
+  "features": [
+    "url_length",
+    "host_length",
+    "path_length",
+    "query_length",
+    "dot_count",
+    "hyphen_count",
+    "digit_count",
+    "at_count",
+    "percent_count",
+    "slash_count",
+    "https",
+    "subdomain_count",
+    "has_query",
+    "host_digit_count"
+  ],
+  "group_split": true,
+  "phishing_cap": 60000,
+  "seed": 42
+}

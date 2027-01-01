@@ -1,0 +1,78 @@
+{
+  "x1": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x6": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x7": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x8": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x9": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x10": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x11": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x12": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x13": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x14": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x15": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x16": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x17": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x18": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x19": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x20": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x21": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x22": {
+    "kind": "number",
+    "nullable": true
+  },
+  "x23": {
+    "kind": "number",
+    "nullable": true
+  }
+}

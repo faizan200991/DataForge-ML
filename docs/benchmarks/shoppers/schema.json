@@ -1,0 +1,66 @@
+{
+  "administrative": {
+    "kind": "number",
+    "nullable": true
+  },
+  "administrative_duration": {
+    "kind": "number",
+    "nullable": true
+  },
+  "informational": {
+    "kind": "number",
+    "nullable": true
+  },
+  "informational_duration": {
+    "kind": "number",
+    "nullable": true
+  },
+  "productrelated": {
+    "kind": "number",
+    "nullable": true
+  },
+  "productrelated_duration": {
+    "kind": "number",
+    "nullable": true
+  },
+  "bouncerates": {
+    "kind": "number",
+    "nullable": true
+  },
+  "exitrates": {
+    "kind": "number",
+    "nullable": true
+  },
+  "specialday": {
+    "kind": "number",
+    "nullable": true
+  },
+  "month": {
+    "kind": "category",
+    "nullable": true
+  },
+  "operatingsystems": {
+    "kind": "category",
+    "nullable": true
+  },
+  "browser": {
+    "kind": "category",
+    "nullable": true
+  },
+  "region": {
+    "kind": "category",
+    "nullable": true
+  },
+  "traffictype": {
+    "kind": "category",
+    "nullable": true
+  },
+  "visitortype": {
+    "kind": "category",
+    "nullable": true
+  },
+  "weekend": {
+    "kind": "category",
+    "nullable": true
+  }
+}

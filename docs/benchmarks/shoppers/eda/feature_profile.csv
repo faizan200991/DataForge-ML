@@ -1,0 +1,17 @@
+,dtype,missing,unique
+administrative,int64,0,27
+administrative_duration,float64,0,2801
+informational,int64,0,17
+informational_duration,float64,0,1058
+productrelated,int64,0,289
+productrelated_duration,float64,0,7791
+bouncerates,float64,0,1585
+exitrates,float64,0,3984
+specialday,float64,0,6
+month,object,0,10
+operatingsystems,object,0,8
+browser,object,0,13
+region,object,0,9
+traffictype,object,0,19
+visitortype,object,0,3
+weekend,object,0,2

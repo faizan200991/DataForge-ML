@@ -1,0 +1,24 @@
+{
+  "accuracy": 0.9850510163726963,
+  "balanced_accuracy": 0.9836360486203986,
+  "precision": 0.9996415770609319,
+  "recall": 0.9675628794449262,
+  "f1": 0.9833406787130895,
+  "roc_auc": 0.9974014839728063,
+  "average_precision": 0.9982036248269788,
+  "brier_score": 0.022963749035861035,
+  "threshold": 0.5,
+  "confusion_matrix": [
+    [
+      6876,
+      2
+    ],
+    [
+      187,
+      5578
+    ]
+  ],
+  "test_rows": 12643,
+  "positive_prevalence": 0.4559835482084948,
+  "dummy_test_average_precision": 0.4559835482084948
+}

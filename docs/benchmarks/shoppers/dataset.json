@@ -1,0 +1,32 @@
+{
+  "dataset": "shoppers",
+  "uci_id": 468,
+  "source": "https://archive.ics.uci.edu/dataset/468/online",
+  "positive_class": "purchase",
+  "source_rows": 12330,
+  "downloaded_rows_used_before_cleaning": 12330,
+  "clean_rows": 12205,
+  "train_rows": 9764,
+  "test_rows": 2441,
+  "features": [
+    "administrative",
+    "administrative_duration",
+    "informational",
+    "informational_duration",
+    "productrelated",
+    "productrelated_duration",
+    "bouncerates",
+    "exitrates",
+    "specialday",
+    "month",
+    "operatingsystems",
+    "browser",
+    "region",
+    "traffictype",
+    "visitortype",
+    "weekend"
+  ],
+  "group_split": false,
+  "phishing_cap": null,
+  "seed": 42
+}

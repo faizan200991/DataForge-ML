@@ -1,0 +1,126 @@
+[
+  {
+    "dataset": "phishing",
+    "selected_model": "extra_trees",
+    "criterion": "training CV average precision (non-dummy models)",
+    "cv_average_precision": 0.9982946751150524,
+    "folds": 3,
+    "tuned": true,
+    "dummy_cv_average_precision": 0.4200898853156026,
+    "accuracy": 0.9850510163726963,
+    "balanced_accuracy": 0.9836360486203986,
+    "precision": 0.9996415770609319,
+    "recall": 0.9675628794449262,
+    "f1": 0.9833406787130895,
+    "roc_auc": 0.9974014839728063,
+    "average_precision": 0.9982036248269788,
+    "brier_score": 0.022963749035861035,
+    "threshold": 0.5,
+    "confusion_matrix": [
+      [
+        6876,
+        2
+      ],
+      [
+        187,
+        5578
+      ]
+    ],
+    "test_rows": 12643,
+    "positive_prevalence": 0.4559835482084948,
+    "dummy_test_average_precision": 0.4559835482084948
+  },
+  {
+    "dataset": "shoppers",
+    "selected_model": "hist_gradient",
+    "criterion": "training CV average precision (non-dummy models)",
+    "cv_average_precision": 0.3674474700740682,
+    "folds": 3,
+    "tuned": true,
+    "dummy_cv_average_precision": 0.15628838868920555,
+    "accuracy": 0.688652191724703,
+    "balanced_accuracy": 0.7088379709562665,
+    "precision": 0.29936305732484075,
+    "recall": 0.7382198952879581,
+    "f1": 0.4259818731117825,
+    "roc_auc": 0.7863339088511935,
+    "average_precision": 0.3661435612531187,
+    "brier_score": 0.18372677968582013,
+    "threshold": 0.5,
+    "confusion_matrix": [
+      [
+        1399,
+        660
+      ],
+      [
+        100,
+        282
+      ]
+    ],
+    "test_rows": 2441,
+    "positive_prevalence": 0.15649324047521507,
+    "dummy_test_average_precision": 0.15649324047521507
+  },
+  {
+    "dataset": "maintenance",
+    "selected_model": "hist_gradient",
+    "criterion": "training CV average precision (non-dummy models)",
+    "cv_average_precision": 0.7876730633670234,
+    "folds": 3,
+    "tuned": true,
+    "dummy_cv_average_precision": 0.03387498543177227,
+    "accuracy": 0.979,
+    "balanced_accuracy": 0.8827183047131897,
+    "precision": 0.6625,
+    "recall": 0.7794117647058824,
+    "f1": 0.7162162162162162,
+    "roc_auc": 0.9690582754841067,
+    "average_precision": 0.8329413261115051,
+    "brier_score": 0.015302233487794161,
+    "threshold": 0.5,
+    "confusion_matrix": [
+      [
+        1905,
+        27
+      ],
+      [
+        15,
+        53
+      ]
+    ],
+    "test_rows": 2000,
+    "positive_prevalence": 0.034,
+    "dummy_test_average_precision": 0.034
+  },
+  {
+    "dataset": "credit",
+    "selected_model": "hist_gradient",
+    "criterion": "training CV average precision (non-dummy models)",
+    "cv_average_precision": 0.5527975510649931,
+    "folds": 3,
+    "tuned": true,
+    "dummy_cv_average_precision": 0.21574018466084613,
+    "accuracy": 0.7735395189003437,
+    "balanced_accuracy": 0.71018689606279,
+    "precision": 0.48020434227330777,
+    "recall": 0.5987261146496815,
+    "f1": 0.5329553508150248,
+    "roc_auc": 0.7753245421102285,
+    "average_precision": 0.5458516335975065,
+    "brier_score": 0.17720571086752676,
+    "threshold": 0.5,
+    "confusion_matrix": [
+      [
+        3750,
+        814
+      ],
+      [
+        504,
+        752
+      ]
+    ],
+    "test_rows": 5820,
+    "positive_prevalence": 0.21580756013745706,
+    "dummy_test_average_precision": 0.21580756013745706
+  }
+]

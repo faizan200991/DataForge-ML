@@ -1,0 +1,7 @@
+,dtype,missing,unique
+type,object,0,3
+air_temperature,float64,0,93
+process_temperature,float64,0,82
+rotational_speed,int64,0,904
+torque,float64,0,566
+tool_wear,int64,0,245

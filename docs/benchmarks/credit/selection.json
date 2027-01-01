@@ -1,0 +1,8 @@
+{
+  "selected_model": "hist_gradient",
+  "criterion": "training CV average precision (non-dummy models)",
+  "cv_average_precision": 0.5527975510649931,
+  "folds": 3,
+  "tuned": true,
+  "dummy_cv_average_precision": 0.21574018466084613
+}

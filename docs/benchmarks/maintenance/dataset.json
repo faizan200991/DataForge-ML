@@ -1,0 +1,22 @@
+{
+  "dataset": "maintenance",
+  "uci_id": 601,
+  "source": "https://archive.ics.uci.edu/dataset/601/ai4i",
+  "positive_class": "machine failure",
+  "source_rows": 10000,
+  "downloaded_rows_used_before_cleaning": 10000,
+  "clean_rows": 10000,
+  "train_rows": 8000,
+  "test_rows": 2000,
+  "features": [
+    "type",
+    "air_temperature",
+    "process_temperature",
+    "rotational_speed",
+    "torque",
+    "tool_wear"
+  ],
+  "group_split": false,
+  "phishing_cap": null,
+  "seed": 42
+}

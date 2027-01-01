@@ -1,0 +1,15 @@
+,dtype,missing,unique
+url_length,int64,0,331
+host_length,int64,0,91
+path_length,int64,0,150
+query_length,int64,0,236
+dot_count,int64,0,19
+hyphen_count,int64,0,26
+digit_count,int64,0,133
+at_count,int64,0,5
+percent_count,int64,0,21
+slash_count,int64,0,19
+https,int64,0,2
+subdomain_count,int64,0,9
+has_query,int64,0,2
+host_digit_count,int64,0,38

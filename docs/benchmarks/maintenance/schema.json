@@ -1,0 +1,26 @@
+{
+  "type": {
+    "kind": "category",
+    "nullable": true
+  },
+  "air_temperature": {
+    "kind": "number",
+    "nullable": true
+  },
+  "process_temperature": {
+    "kind": "number",
+    "nullable": true
+  },
+  "rotational_speed": {
+    "kind": "number",
+    "nullable": true
+  },
+  "torque": {
+    "kind": "number",
+    "nullable": true
+  },
+  "tool_wear": {
+    "kind": "number",
+    "nullable": true
+  }
+}

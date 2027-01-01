@@ -1,0 +1,8 @@
+{
+  "selected_model": "extra_trees",
+  "criterion": "training CV average precision (non-dummy models)",
+  "cv_average_precision": 0.9982946751150524,
+  "folds": 3,
+  "tuned": true,
+  "dummy_cv_average_precision": 0.4200898853156026
+}
