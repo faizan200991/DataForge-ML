@@ -33,6 +33,7 @@ jobs:
         run: |
           mkdir -p runtime-audit
           docker logs dataforge-audit > runtime-audit/container.log 2>&1 || true
+          docker inspect --format '{{json .State}}' dataforge-audit > runtime-audit/container-state.json 2>&1 || true
           docker rm -f dataforge-audit || true
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
