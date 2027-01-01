@@ -1,6 +1,7 @@
 import json
 import re
 from pathlib import Path
+from typing import Protocol
 from urllib.parse import urlsplit
 import numpy as np
 import pandas as pd
@@ -13,6 +14,51 @@ SPECS = {
     'maintenance': {'id': 601, 'target': 'Machine failure', 'positive': 'machine failure', 'source': 'https://archive.ics.uci.edu/dataset/601/ai4i'},
     'credit': {'id': 350, 'target': 'default payment next month', 'positive': 'default', 'source': 'https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients'},
 }
+
+
+class DatasetAdapter(Protocol):
+    source: str
+    target: str
+
+    def clean(self, raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series, pd.Series | None]: ...
+
+    def split(self, X: pd.DataFrame, y: pd.Series, groups: pd.Series | None) -> tuple[np.ndarray, np.ndarray]: ...
+
+
+class MaintenanceAdapter:
+    source = SPECS['maintenance']['source']
+    target = SPECS['maintenance']['target']
+
+    def clean(self, raw):
+        raw = raw.copy()
+        raw.columns = [norm(c) for c in raw.columns]
+        if raw.columns.duplicated().any():
+            raise ValueError('Duplicate normalized column names')
+        target = norm(self.target)
+        raw = raw.dropna(subset=[target]).reset_index(drop=True)
+        y = binary(raw[target])
+        X = raw.drop(columns=[target]).drop(
+            columns=['uid', 'udi', 'product_id', 'twf', 'hdf', 'pwf', 'osf', 'rnf'],
+            errors='ignore',
+        )
+        hashes = pd.util.hash_pandas_object(X, index=False)
+        tmp = pd.DataFrame({'h': hashes, 'y': y})
+        good = tmp.groupby('h')['y'].transform('nunique').eq(1) & ~tmp['h'].duplicated()
+        X = X.loc[good]
+        y = y.loc[good]
+        X = X.replace([np.inf, -np.inf], np.nan)
+        for c in X.select_dtypes(exclude='number'):
+            X[c] = X[c].map(lambda v: str(v) if pd.notna(v) else np.nan).astype(object)
+        return X.reset_index(drop=True), y.reset_index(drop=True), None
+
+    def split(self, X, y, groups):
+        return train_test_split(
+            np.arange(len(X)), test_size=.2, stratify=y, random_state=SEED,
+        )
+
+
+ADAPTERS: dict[str, DatasetAdapter] = {'maintenance': MaintenanceAdapter()}
+
 
 def norm(s):
     return re.sub(r'[^a-z0-9]+', '_', str(s).strip().lower()).strip('_')
@@ -51,6 +97,8 @@ def binary(s):
     return values.astype(int)
 
 def prepare(key, raw):
+    if key in ADAPTERS:
+        return ADAPTERS[key].clean(raw)
     raw = raw.copy()
     raw.columns = [norm(c) for c in raw.columns]
     if raw.columns.duplicated().any():
@@ -76,9 +124,7 @@ def prepare(key, raw):
         ix = tmp.index[good]; X=X.loc[ix]; y=y.loc[ix]; groups=groups.loc[ix]
     else:
         X = raw.drop(columns=[target])
-        if key == 'maintenance':
-            X = X.drop(columns=['uid','udi','product_id','twf','hdf','pwf','osf','rnf'], errors='ignore')
-        elif key == 'shoppers':
+        if key == 'shoppers':
             X = X.drop(columns=['pagevalues','page_values'], errors='ignore')
             for c in ['month','visitortype','visitor_type','weekend','operatingsystems','browser','region','traffictype','operating_systems','traffic_type']:
                 if c in X: X[c] = X[c].astype('string').astype(object)
@@ -105,7 +151,9 @@ def fetch_and_split(key, root, phishing_cap=60000):
         label_col=next(c for c in raw if norm(c)=='label')
         raw,_=train_test_split(raw,train_size=phishing_cap,stratify=raw[label_col],random_state=SEED)
     X,y,g=prepare(key,raw)
-    if g is not None:
+    if key in ADAPTERS:
+        tr,te=ADAPTERS[key].split(X,y,g)
+    elif g is not None:
         tr,te=next(StratifiedGroupKFold(n_splits=5,shuffle=True,random_state=SEED).split(X,y,g))
         assert not set(g.iloc[tr]) & set(g.iloc[te])
     else:

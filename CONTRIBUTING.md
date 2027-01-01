@@ -46,7 +46,7 @@ python scripts/smoke_inference.py
 python -m uvicorn dataforge_ml.api:app --host 127.0.0.1 --port 8000 --limit-concurrency 16
 ```
 
-See the [project guide](PROJECT_GUIDE.md), [deployment guide](DEPLOYMENT.md) and [notebook instructions](notebooks/README.md). Only use verified model artifacts; the installer retrieves the pinned model release.
+See the [project guide](PROJECT_GUIDE.md), [deployment guide](DEPLOYMENT.md), [dataset adapter guide](docs/dataset-adapters.md) and [notebook instructions](notebooks/README.md). Only use verified model artifacts; the installer retrieves the pinned model release.
 
 ## Quality expectations
 
