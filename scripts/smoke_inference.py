@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from dataforge_ml.api import app
 manifest=json.loads((ROOT/'models/manifest.json').read_text())
 for pkg,expected in manifest['environment'].items():
-    if pkg=='python': continue
+    if pkg in {'python', 'matplotlib', 'seaborn'}: continue
     actual=importlib.metadata.version(pkg)
     if actual!=expected: raise SystemExit(f'{pkg}: expected {expected}, got {actual}. Install pinned requirements.')
 for name,digest in manifest['files'].items():

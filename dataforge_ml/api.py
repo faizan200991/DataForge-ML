@@ -81,7 +81,7 @@ def predict_features(key,features):
             row[c]=float(v)
         elif not isinstance(v,str): raise HTTPException(422,f'{c} must be a string')
         else: row[c]=v
-    p=float(model.predict_proba(pd.DataFrame([row],columns=list(schema)))[:,1][0]); return {'model':key,'positive_class':SPECS[key]['positive'],'score':p,'prediction':int(p>=.5),'threshold':.5,'notice':'Educational benchmark; score not necessarily calibrated.'}
+    p=float(model.predict_proba(pd.DataFrame([row],columns=list(schema)))[:,1][0]); return {'model':key,'positive_class':SPECS[key]['positive'],'score':p,'prediction':int(p>=.5),'threshold':.5,'notice':('Educational only; external false-positive rate 89.45% (246/275 legitimate URLs). Do not use for URL safety decisions; score not necessarily calibrated.' if key=='phishing' else 'Educational benchmark; score not necessarily calibrated.')}
 @app.post('/models/{key}/predict')
 def predict(key:str,body:Prediction): return predict_features(key,body.features)
 @app.post('/phishing/predict-url')

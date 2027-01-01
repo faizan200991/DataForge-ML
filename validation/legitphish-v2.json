@@ -1,0 +1,92 @@
+{
+  "dataset": "LegitPhish v2",
+  "doi": "10.17632/hx4m73v2sf.2",
+  "source": "https://data.mendeley.com/datasets/hx4m73v2sf/2",
+  "license": "CC BY 4.0",
+  "csv_sha256": "8685e7901c3b4e73eb43c106cb166cc932dd14f76960a032c713c2c32f09dbcd",
+  "model_sha256": "3bb4a573d0b2391aefaf2a94a04817ab1fad913961471e3001ace13c93c01171",
+  "threshold": 0.5,
+  "counts": {
+    "raw": 101219,
+    "nonmissing": 101218,
+    "deduplicated": 100872,
+    "valid_urls": 100871,
+    "source_domain_disjoint": 63254
+  },
+  "unique_external_domains": 26510,
+  "overall": {
+    "rows": 63254,
+    "negative": 275,
+    "positive": 62979,
+    "confusion_matrix": [
+      [
+        29,
+        246
+      ],
+      [
+        70,
+        62909
+      ]
+    ],
+    "false_positive_rate": 0.8945454545454545,
+    "recall": 0.9988885183950206,
+    "accuracy": 0.9950042685047585,
+    "f1": 0.9974947278291341,
+    "balanced_accuracy": 0.552171531924783,
+    "average_precision": 0.9999221974818553,
+    "roc_auc": 0.9828821439758418,
+    "brier_score": 0.00443448186443726
+  },
+  "https_only": {
+    "rows": 3532,
+    "negative": 272,
+    "positive": 3260,
+    "confusion_matrix": [
+      [
+        29,
+        243
+      ],
+      [
+        70,
+        3190
+      ]
+    ],
+    "false_positive_rate": 0.8933823529411765,
+    "recall": 0.9785276073619632,
+    "accuracy": 0.9113816534541337,
+    "f1": 0.9532347228447632,
+    "balanced_accuracy": 0.5425726272103933,
+    "average_precision": 0.9684548146547063,
+    "roc_auc": 0.746473520389751,
+    "brier_score": 0.07697058596761304
+  },
+  "non_https": {
+    "rows": 59722,
+    "negative": 3,
+    "positive": 59719,
+    "confusion_matrix": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        59719
+      ]
+    ],
+    "false_positive_rate": 1.0,
+    "recall": 1.0,
+    "accuracy": 0.9999497672549479,
+    "f1": 0.999974882996626,
+    "balanced_accuracy": 0.5,
+    "average_precision": 0.9999921738054952,
+    "roc_auc": 0.8640968535976824,
+    "brier_score": 0.00014464696787624718
+  },
+  "limitations": [
+    "Source-domain exclusion does not prove source independence or current website safety.",
+    "Dataset label quality, collection methods and class mix may differ from real traffic.",
+    "No training or threshold tuning performed.",
+    "Only lexical features; no URLs visited or exported."
+  ]
+}

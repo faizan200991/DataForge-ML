@@ -131,6 +131,10 @@ Selection uses three-fold training cross-validation by average precision (AP), e
 
 [All benchmark files](docs/benchmarks/) · [Machine-readable summary](docs/benchmarks/summary.json) · [Training environment](docs/benchmarks/environment.json) · [Dataset provenance and licensing](datasets/README.md).
 
+## External phishing validation
+
+**Research/educational use only:** external LegitPhish evaluation found an 89.45% false-positive rate (246/275 legitimate URLs) and 55.22% balanced accuracy. The 99.50% raw accuracy is misleading on this highly imbalanced sample; the always-positive baseline achieved 99.57%. Do not use the model for URL safety decisions. [External report](validation/README.md) · [Four model cards](model-cards/README.md).
+
 ## Architecture
 
 ```mermaid

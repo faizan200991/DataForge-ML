@@ -1,0 +1,12 @@
+# Experimental audit remediation, not production pins until tested.
+numpy==2.2.6
+pandas==2.2.3
+scikit-learn==1.6.1
+joblib==1.4.2
+ucimlrepo==0.0.7
+tldextract==5.3.0
+fastapi==0.170.8
+starlette==1.11.2
+uvicorn==0.34.2
+httpx==0.28.1
+httpx2==2.18.4

@@ -1,8 +1,8 @@
 FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 WORKDIR /app
-COPY requirements.txt requirements-dev.txt ./
-RUN python -m pip install -r requirements-dev.txt
+COPY requirements-runtime.txt ./
+RUN python -m pip install -r requirements-runtime.txt
 COPY dataforge_ml ./dataforge_ml
 COPY docs ./docs
 COPY models/manifest.json ./models/manifest.json
