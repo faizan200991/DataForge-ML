@@ -1,0 +1,86 @@
+{
+  "scope": "local constrained Docker container; not load or penetration testing",
+  "checks": [
+    {
+      "name": "ready",
+      "status": 200,
+      "seconds": 0.0159,
+      "passed": true
+    },
+    {
+      "name": "health",
+      "status": 200,
+      "seconds": 0.0017,
+      "passed": true
+    },
+    {
+      "name": "models",
+      "status": 200,
+      "seconds": 0.0012,
+      "passed": true
+    },
+    {
+      "name": "single URL (string only)",
+      "status": 200,
+      "seconds": 0.253,
+      "passed": true
+    },
+    {
+      "name": "bad scheme rejected",
+      "status": 422,
+      "seconds": 0.0018,
+      "passed": true
+    },
+    {
+      "name": "empty batch rejected",
+      "status": 422,
+      "seconds": 0.0012,
+      "passed": true
+    },
+    {
+      "name": "101-row batch rejected",
+      "status": 422,
+      "seconds": 0.0013,
+      "passed": true
+    },
+    {
+      "name": "100-row batch",
+      "status": 200,
+      "seconds": 0.5506,
+      "passed": true
+    },
+    {
+      "name": "parallel request 1",
+      "status": 200,
+      "seconds": 0.0171,
+      "passed": true
+    },
+    {
+      "name": "parallel request 2",
+      "status": 200,
+      "seconds": 0.0165,
+      "passed": true
+    },
+    {
+      "name": "parallel request 3",
+      "status": 200,
+      "seconds": 0.032,
+      "passed": true
+    },
+    {
+      "name": "parallel request 4",
+      "status": 200,
+      "seconds": 0.0325,
+      "passed": true
+    },
+    {
+      "name": "ready after concurrent requests",
+      "status": 200,
+      "seconds": 0.0018,
+      "passed": true
+    }
+  ],
+  "startup_attempts": 2,
+  "last_startup_error": "ConnectionResetError: [Errno 104] Connection reset by peer",
+  "passed": true
+}
