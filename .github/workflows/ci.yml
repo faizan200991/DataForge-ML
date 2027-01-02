@@ -13,3 +13,4 @@ jobs:
           cache: pip
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
+      - run: node tests/test_csv.cjs && node tests/test_prediction_controls.cjs
